@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love ❤️</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+            <h2>My Playlist ❤️</h2>
+            <ul id="playlist"></ul>
+        </div>
+
+        <!-- MAIN PLAYER -->
+        <div class="main">
+
+            <div class="album">
+                <div class="track-art"></div>
+                <h2 class="track-name"></h2>
+                <p class="track-artist"></p>
+            </div>
+
+            <div class="wave-container">
+                <div class="waveform" id="waveform"></div>
+
+                <!-- 🐰 Bunny Track INSIDE waveform width -->
+                <div class="bunny-track">
+                    <div class="bunny">🐰</div>
+                    <div class="finish"></div>
+                </div>
+            </div>
+
+
+            <!-- 💖 HEARTS CONTAINER -->
+            <div id="hearts-container"></div>
+            <!-- PROGRESS -->
+            <div class="progress">
+                <span class="current-time">00:00</span>
+                <input type="range" class="seek_slider">
+                <span class="total-duration">00:00</span>
+            </div>
+
+            <div class="volume-control">
+                <i class="fa fa-volume-down"></i>
+                <input type="range" class="volume_slider" min="0" max="100" value="80">
+                <i class="fa fa-volume-up"></i>
+            </div>
+
+            <!-- CONTROLS -->
+            <div class="controls">
+
+
+                <!-- Repeat -->
+                <i class="fa fa-repeat" id="repeatBtn" onclick="toggleRepeat()"></i>
+
+                <i class="fa fa-backward" onclick="prevTrack()"></i>
+
+                <div class="playpause-track" onclick="playpauseTrack()">
+                    <i class="fa fa-play"></i>
+                </div>
+
+                <i class="fa fa-forward" onclick="nextTrack()"></i>
+                <!-- Shuffle -->
+                <i class="fa fa-random" id="shuffleBtn" onclick="toggleShuffle()"></i>
+
+
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- 💌 LOVE MESSAGE POPUP -->
+    <!-- <div id="love-popup" class="hidden">
+        <p id="love-text"></p>
+        <button onclick="closeLovePopup()">Close</button>
+    </div> -->
+
+</body>
+
+</html>

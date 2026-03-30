@@ -1,0 +1,260 @@
+body {
+    margin: 0;
+    font-family: -apple-system;
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+
+    animation: zoomBg 20s infinite alternate;
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    transition: background-image 0.6s ease-in-out;
+}
+
+@keyframes zoomBg {
+    from {
+        background-size: 100%;
+    }
+
+    to {
+        background-size: 110%;
+    }
+}
+
+/* 🔥 BLUR OVERLAY */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    backdrop-filter: blur(30px);
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(255, 0, 100, 0.2));
+    z-index: -1;
+}
+
+/* APP LAYOUT */
+.app {
+    display: flex;
+    min-height: 100vh;
+    flex-wrap: wrap;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 250px;
+    max-width: 100%;
+    background: #111;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.sidebar h2 {
+    margin-bottom: 20px;
+    font-size: clamp(16px, 2vw, 22px);
+}
+
+.sidebar li {
+    list-style: none;
+    padding: 10px;
+    cursor: pointer;
+    border-radius: 10px;
+    font-size: clamp(12px, 1.5vw, 16px);
+}
+
+.sidebar li:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.active-track {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* MAIN */
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* ALBUM ART */
+.track-art {
+    width: clamp(180px, 40vw, 300px);
+    height: clamp(180px, 40vw, 300px);
+    border-radius: 20px;
+    background-size: cover;
+}
+
+/* CONTROLS */
+.controls {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.playpause-track {
+    background: white;
+    color: black;
+    padding: clamp(12px, 2vw, 20px);
+    border-radius: 50%;
+    margin: 10px;
+}
+
+/* WAVEFORM */
+.waveform {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+.bar {
+    width: 4px;
+    height: 20px;
+    background: white;
+    animation: bounce 1s infinite ease-in-out;
+}
+
+@keyframes bounce {
+    50% {
+        height: 50px;
+    }
+}
+
+/* 🐰 Bunny Track */
+.bunny-track {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    height: 50px;
+    margin-top: 20px;
+    border-bottom: 2px dashed rgba(255, 255, 255, 0.3);
+}
+
+.bunny {
+    position: absolute;
+    left: 0%;
+    font-size: clamp(20px, 3vw, 30px);
+    transition: left 0.3s linear;
+}
+
+.finish {
+    position: absolute;
+    right: 0;
+    font-size: clamp(20px, 3vw, 28px);
+}
+
+/* 💖 HEARTS */
+#hearts-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+}
+
+.heart {
+    position: absolute;
+    bottom: 0;
+    font-size: 20px;
+    animation: floatUp 4s linear forwards;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-100vh);
+        opacity: 0;
+    }
+}
+
+/* 💌 POPUP */
+#love-popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.love-box {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    padding: 20px;
+    border-radius: 20px;
+    text-align: center;
+    width: 90%;
+    max-width: 350px;
+}
+
+.love-box p {
+    font-size: clamp(14px, 2vw, 16px);
+}
+
+.love-box button {
+    padding: 10px 20px;
+    border-radius: 10px;
+    background: white;
+    color: black;
+    cursor: pointer;
+}
+
+/* VOLUME */
+.volume-control {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 300px;
+    margin-top: 10px;
+}
+
+.volume-control input {
+    flex: 1;
+    margin: 0 10px;
+}
+
+/* ICONS */
+.controls i,
+.playpause-track {
+    font-size: clamp(18px, 2.5vw, 26px);
+    cursor: pointer;
+}
+
+.playpause-track i {
+    font-size: clamp(22px, 3vw, 30px);
+}
+
+.controls i.active {
+    color: #ff4da6;
+}
+
+/* 📱 MOBILE FIXES */
+@media (max-width: 768px) {
+    .app {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+    }
+
+    .main {
+        padding: 10px;
+    }
+
+    .bunny-track {
+        height: 40px;
+    }
+}
